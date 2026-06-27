@@ -1,0 +1,485 @@
+/* ==========================================================================
+   CSS Resets & Variables
+   ========================================================================== */
+:root {
+    --bg-color: #060814;
+    --surface-color: #0d1127;
+    --primary-neon: #00ffcc;
+    --secondary-neon: #ff0055;
+    --text-main: #e2e8f0;
+    --text-muted: #8892b0;
+    --font-heading: 'Orbitron', sans-serif;
+    --font-body: 'Inter', monospace;
+    --glass-bg: rgba(13, 17, 39, 0.55);
+    --glass-border: rgba(0, 255, 204, 0.25);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100vh;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+/* Fluid Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-color);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--surface-color);
+    border: 1px solid var(--primary-neon);
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-neon);
+}
+
+/* ==========================================================================
+   Background Effects & Animations
+   ========================================================================== */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background-image: 
+        linear-gradient(rgba(0, 255, 204, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 204, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: -2;
+    pointer-events: none;
+}
+
+#matrix-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    z-index: -3;
+    opacity: 0.15;
+}
+
+.scanline {
+    width: 100%;
+    height: 100px;
+    background: linear-gradient(0deg, rgba(0,255,204,0) 0%, rgba(0,255,204,0.1) 50%, rgba(0,255,204,0) 100%);
+    opacity: 0.3;
+    position: fixed;
+    top: -100px;
+    left: 0;
+    z-index: -1;
+    pointer-events: none;
+    animation: scanline 8s linear infinite;
+}
+
+@keyframes scanline {
+    0% { top: -100px; }
+    100% { top: 100vh; }
+}
+
+.wrapper {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 5rem;
+}
+
+/* ==========================================================================
+   Global Cyber-Aesthetics
+   ========================================================================== */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5), inset 0 0 15px rgba(0, 255, 204, 0.05);
+    padding: 2rem;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.clip-card {
+    clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 32px 0 rgba(0, 255, 204, 0.15), inset 0 0 20px rgba(0, 255, 204, 0.1);
+    border-color: var(--primary-neon);
+}
+
+/* ==========================================================================
+   Section 1: Interactive Hero
+   ========================================================================== */
+.hero {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+}
+
+.glitch-text {
+    font-family: var(--font-heading);
+    font-size: 4.5rem;
+    font-weight: 900;
+    color: var(--text-main);
+    text-transform: uppercase;
+    position: relative;
+    display: inline-block;
+    text-shadow: 0 0 10px rgba(0, 255, 204, 0.5);
+    margin-bottom: 1rem;
+    animation: flicker 4s infinite;
+}
+
+.glitch-text::before, .glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.8;
+}
+
+.glitch-text::before {
+    left: 3px;
+    text-shadow: -2px 0 var(--secondary-neon);
+    animation: glitch-anim-1 2s infinite linear alternate-reverse;
+}
+
+.glitch-text::after {
+    left: -3px;
+    text-shadow: 2px 0 var(--primary-neon);
+    animation: glitch-anim-2 3s infinite linear alternate-reverse;
+}
+
+.tagline {
+    font-size: 1.2rem;
+    color: var(--primary-neon);
+    margin-bottom: 2.5rem;
+    letter-spacing: 2px;
+}
+
+.cta-group {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+}
+
+.btn {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 1rem 2.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    position: relative;
+    clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.btn-primary {
+    background: rgba(0, 255, 204, 0.1);
+    color: var(--primary-neon);
+    border: 1px solid var(--primary-neon);
+    box-shadow: inset 0 0 10px rgba(0, 255, 204, 0.2);
+}
+
+.btn-primary:hover {
+    background: var(--primary-neon);
+    color: var(--bg-color);
+    box-shadow: 0 0 20px var(--primary-neon);
+}
+
+.btn-secondary {
+    background: rgba(255, 0, 85, 0.1);
+    color: var(--secondary-neon);
+    border: 1px solid var(--secondary-neon);
+    box-shadow: inset 0 0 10px rgba(255, 0, 85, 0.2);
+}
+
+.btn-secondary:hover {
+    background: var(--secondary-neon);
+    color: var(--bg-color);
+    box-shadow: 0 0 20px var(--secondary-neon);
+}
+
+/* ==========================================================================
+   Section 2: Bio-Tech Specs Grid
+   ========================================================================== */
+.bio-tech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+}
+
+.icon-wrapper {
+    font-size: 2.5rem;
+    color: var(--primary-neon);
+    margin-bottom: 1.5rem;
+    text-shadow: 0 0 15px var(--primary-neon);
+}
+
+.glass-card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    color: var(--text-main);
+    letter-spacing: 1px;
+}
+
+.glass-card p {
+    color: var(--text-muted);
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   Section 3: System Analytics Dashboard
+   ========================================================================== */
+.section-heading {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    color: var(--primary-neon);
+    margin-bottom: 2rem;
+    text-shadow: 0 0 10px rgba(0, 255, 204, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.dashboard-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.telemetry-item {
+    margin-bottom: 1.5rem;
+}
+
+.telemetry-item:last-child {
+    margin-bottom: 0;
+}
+
+.telemetry-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    font-family: var(--font-heading);
+}
+
+.telemetry-header .label {
+    color: var(--text-muted);
+}
+
+.telemetry-header .value {
+    color: var(--primary-neon);
+    font-weight: bold;
+    text-shadow: 0 0 5px var(--primary-neon);
+}
+
+.load-bar {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    position: relative;
+}
+
+.fill {
+    height: 100%;
+    box-shadow: 0 0 10px currentColor;
+}
+
+.fill-cyan { background: var(--primary-neon); color: var(--primary-neon); }
+.fill-pink { background: var(--secondary-neon); color: var(--secondary-neon); }
+
+.terminal-panel {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid rgba(255, 0, 85, 0.3);
+}
+
+.terminal-header {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 0, 85, 0.2);
+}
+
+.window-controls {
+    display: flex;
+    gap: 8px;
+    margin-right: 1.5rem;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+.dot.close { background: #ff5f56; }
+.dot.min { background: #ffbd2e; }
+.dot.max { background: #27c93f; }
+
+.terminal-title {
+    color: var(--secondary-neon);
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.terminal-body {
+    padding: 1.5rem;
+    height: 250px;
+    overflow-y: auto;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    color: var(--primary-neon);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.terminal-body::-webkit-scrollbar { width: 5px; }
+.terminal-body::-webkit-scrollbar-thumb { background: var(--secondary-neon); }
+
+.log-line {
+    opacity: 0.9;
+    animation: fadeIn 0.2s ease-in-out;
+}
+
+.log-line .timestamp {
+    color: var(--text-muted);
+    margin-right: 10px;
+}
+
+/* ==========================================================================
+   Section 4: Interactive Footer
+   ========================================================================== */
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    margin-top: 2rem;
+}
+
+.system-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--primary-neon);
+}
+
+.status-light {
+    width: 12px;
+    height: 12px;
+    background: var(--primary-neon);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--primary-neon);
+    animation: pulse 2s infinite;
+}
+
+.social-matrix {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.matrix-node {
+    color: var(--text-muted);
+    font-size: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.matrix-node:hover {
+    color: var(--primary-neon);
+    text-shadow: 0 0 15px var(--primary-neon);
+    transform: translateY(-3px);
+}
+
+.developer-attribution {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+}
+
+.highlight {
+    color: var(--secondary-neon);
+    font-weight: bold;
+    text-shadow: 0 0 8px rgba(255, 0, 85, 0.5);
+}
+
+/* ==========================================================================
+   Keyframes & Responsive Design
+   ========================================================================== */
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2); opacity: 0.6; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes flicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+    20%, 22%, 24%, 55% { opacity: 0.5; }
+}
+
+@keyframes glitch-anim-1 {
+    0% { clip-path: inset(20% 0 80% 0); }
+    20% { clip-path: inset(60% 0 10% 0); }
+    40% { clip-path: inset(40% 0 50% 0); }
+    60% { clip-path: inset(80% 0 5% 0); }
+    80% { clip-path: inset(10% 0 70% 0); }
+    100% { clip-path: inset(30% 0 50% 0); }
+}
+
+@keyframes glitch-anim-2 {
+    0% { clip-path: inset(10% 0 60% 0); }
+    20% { clip-path: inset(30% 0 20% 0); }
+    40% { clip-path: inset(70% 0 10% 0); }
+    60% { clip-path: inset(20% 0 50% 0); }
+    80% { clip-path: inset(90% 0 5% 0); }
+    100% { clip-path: inset(40% 0 30% 0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateX(-10px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@media (max-width: 1024px) {
+    .dashboard-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .glitch-text { font-size: 2.8rem; }
+    .cta-group { flex-direction: column; }
+    .footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+}
